@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events - Event Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <a href="{{ url_for('index') }}">EventSys</a>
+        </div>
+        <div class="menu">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('book_event') }}">Book Event</a>
+            <a href="{{ url_for('add_organizer') }}">Organizers</a>
+            <a href="{{ url_for('add_venue') }}">Venues</a>
+            <a href="{{ url_for('add_event') }}">Events</a>
+            <a href="{{ url_for('add_user') }}">Users</a>
+            <a href="{{ url_for('register_user') }}">Registrations</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="container-inner">
+            <h2>Add Event</h2>
+            <form method="POST">
+                <input type="text" name="name" placeholder="Event Name" required>
+
+                <select name="organizer_id" required>
+                    <option value="">Select Organizer</option>
+                    {% for org in organizers %}
+                        <option value="{{ org.organizer_id }}">{{ org.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <select name="venue_id" required>
+                    <option value="">Select Venue</option>
+                    {% for v in venues %}
+                        <option value="{{ v.venue_id }}">{{ v.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <input type="date" name="event_date" required>
+                <textarea name="description" placeholder="Description"></textarea>
+                <button type="submit">Add Event</button>
+            </form>
+
+            <h3>All Events</h3>
+
+            <input
+                type="text"
+                id="eventSearch"
+                placeholder="Search events by name, organizer, or venue..."
+                style="margin-bottom: 16px; padding: 8px 10px; width: 100%; max-width: 320px;"
+                oninput="filterEvents()"
+            >
+
+            <div class="events-grid">
+                {% for e in events %}
+                <article class="event-card" data-text="{{ (e.name ~ ' ' ~ (e.organizer_name or '') ~ ' ' ~ (e.venue_name or '')) | lower }}">
+                    <div class="event-card-header">
+                        <h3>{{ e.name }}</h3>
+                        <span class="event-card-date">{{ e.event_date }}</span>
+                    </div>
+                    <p class="event-card-meta">
+                        Organizer: {{ e.organizer_name or 'Unknown' }}<br>
+                        Venue: {{ e.venue_name or 'TBA' }}
+                    </p>
+                    {% if e.description %}
+                        <p class="event-card-desc">{{ e.description }}</p>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterEvents() {
+            const input = document.getElementById('eventSearch');
+            const filter = input.value.toLowerCase();
+            const cards = document.querySelectorAll('.event-card');
+
+            cards.forEach(card => {
+                const text = (card.getAttribute('data-text') || card.textContent.toLowerCase());
+                card.style.display = text.indexOf(filter) > -1 ? '' : 'none';
+            });
+        }
+    </script>
+
+    <footer>
+        &copy; 2026 Event Management System
+    </footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"499e684b7b1043878977050a0a606794","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

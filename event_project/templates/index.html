@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Event Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <a href="{{ url_for('index') }}">EventSys</a>
+        </div>
+        <div class="menu">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('book_event') }}">Book Event</a>
+            <a href="{{ url_for('add_organizer') }}">Organizers</a>
+            <a href="{{ url_for('add_venue') }}">Venues</a>
+            <a href="{{ url_for('add_event') }}">Events</a>
+            <a href="{{ url_for('add_user') }}">Users</a>
+            <a href="{{ url_for('register_user') }}">Registrations</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Event Management</div>
+            <h1>We create <em>unforgettable</em> experiences</h1>
+            <p>Your one-stop solution for event planning and management. Organize, curate, and deliver with precision.</p>
+            <div class="rule"></div>
+        </div>
+    </section>
+
+    <!-- Optional Info Container -->
+    <div class="container welcome">
+        <div class="container-inner">
+            <p>Welcome to the Event Management System. Use the navigation above to manage organizers, venues, events, users, and registrations.</p>
+        </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming-events">
+        <div class="upcoming-header">
+            <span class="eyebrow">Upcoming Events</span>
+            <h2>Next on the calendar</h2>
+        </div>
+        <div class="upcoming-grid">
+            {% if upcoming_events %}
+                {% for e in upcoming_events %}
+                <article class="upcoming-card">
+                    <div class="upcoming-date">
+                        <span class="day">{{ e.event_date.day if e.event_date }}</span>
+                        <span class="month">
+                            {{ e.event_date.strftime('%b') if e.event_date }}
+                        </span>
+                    </div>
+                    <div class="upcoming-body">
+                        <h3>{{ e.name }}</h3>
+                        <p class="upcoming-meta">
+                            {{ e.organizer_name or 'Unknown organizer' }} &middot;
+                            {{ e.venue_name or 'Venue TBA' }}
+                        </p>
+                        {% if e.description %}
+                            <p class="upcoming-desc">{{ e.description }}</p>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            {% else %}
+                <p class="upcoming-empty">No events have been scheduled yet. Create your first event from the Events page.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <span class="stat-number">{{ users_count }}</span>
+                <span class="stat-label">Clients (Users)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">{{ events_count }}</span>
+                <span class="stat-label">Events Hosted</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">{{ venues_count }}</span>
+                <span class="stat-label">Venue Partners</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">Satisfaction (Sample)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section class="stories-section">
+        <div class="stories-header">
+            <span class="eyebrow">Success Stories</span>
+            <h2>Stories from our clients</h2>
+        </div>
+        <div class="stories-grid">
+            <article class="story-card">
+                <div class="story-image" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="story-content">
+                    <h3>Corporate Summit 2025</h3>
+                    <p>"EventSys made our annual summit seamless. Over 300 attendees, zero hiccups. Highly recommend."</p>
+                    <span class="story-author">— TechCorp Inc.</span>
+                </div>
+            </article>
+            <article class="story-card">
+                <div class="story-image" style="background-image: url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="story-content">
+                    <h3>Wedding at The Grand Ballroom</h3>
+                    <p>"From venues to registrations, everything was organized perfectly. Our guests are still raving."</p>
+                    <span class="story-author">— Sarah & James</span>
+                </div>
+            </article>
+            <article class="story-card">
+                <div class="story-image" style="background-image: url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="story-content">
+                    <h3>Product Launch Night</h3>
+                    <p>"The team handled our product launch like pros. Stunning venue, smooth flow, great turnout."</p>
+                    <span class="story-author">— Lumina Labs</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Event Management System — All rights reserved.
+    </footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"499e684b7b1043878977050a0a606794","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
